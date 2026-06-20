@@ -101,7 +101,7 @@ function BookForm({ onAgregarLibro }) {
             type="text"
             value={form.isbn}
             onChange={manejarCambio}
-            placeholder="Útil para futura búsqueda en API externa"
+            placeholder="Opcional, para futura API"
           />
         </div>
       </div>
