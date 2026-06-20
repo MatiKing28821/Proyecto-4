@@ -1,0 +1,354 @@
+.app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+}
+
+/* ---------- Header ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  background: var(--color-bosque);
+  color: var(--color-surface);
+  border-radius: var(--radio);
+  padding: 20px 28px;
+  box-shadow: var(--sombra);
+}
+
+.header__brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.header__mark {
+  font-size: 30px;
+}
+
+.header__title {
+  font-size: 26px;
+  color: var(--color-surface);
+  letter-spacing: 0.3px;
+}
+
+.header__subtitle {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #cfdacf;
+}
+
+.header__stats {
+  display: flex;
+  gap: 22px;
+  margin: 0;
+}
+
+.header__stat {
+  text-align: right;
+}
+
+.header__stat dt {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #b9c7b9;
+}
+
+.header__stat dd {
+  margin: 0;
+  font-family: var(--fuente-mono);
+  font-size: 22px;
+  color: var(--color-surface);
+}
+
+.header__stat--accent dd {
+  color: var(--color-bronce-suave);
+}
+
+/* ---------- Layout principal ---------- */
+.app__contenido {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+  margin-top: 24px;
+  align-items: start;
+}
+
+@media (max-width: 880px) {
+  .app__contenido {
+    grid-template-columns: 1fr;
+  }
+}
+
+.app__panel-izquierdo,
+.app__panel-derecho {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- Formulario ---------- */
+.book-form {
+  background: var(--color-surface);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 22px;
+  box-shadow: var(--sombra);
+  position: sticky;
+  top: 20px;
+}
+
+.book-form__titulo {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+.book-form__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.campo label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-ink-suave);
+}
+
+.campo input {
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  padding: 9px 10px;
+  font-size: 14px;
+  background: #fff;
+  color: var(--color-ink);
+}
+
+.campo input:focus {
+  border-color: var(--color-bronce);
+}
+
+.book-form__error {
+  color: var(--color-peligro);
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--primario {
+  width: 100%;
+  margin-top: 16px;
+  background: var(--color-bosque);
+  color: var(--color-surface);
+}
+
+.btn--primario:hover {
+  background: var(--color-bosque-oscuro);
+}
+
+.btn--ghost {
+  background: transparent;
+  border: 1px solid var(--color-borde);
+  color: var(--color-ink);
+}
+
+.btn--ghost:hover {
+  border-color: var(--color-bronce);
+  color: var(--color-bronce);
+}
+
+.btn--peligro {
+  background: transparent;
+  color: var(--color-peligro);
+  border: 1px solid transparent;
+}
+
+.btn--peligro:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Búsqueda ---------- */
+.search-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.search-bar__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-ink-suave);
+}
+
+.search-bar__input {
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 15px;
+  background: var(--color-surface);
+}
+
+.search-bar__input:focus {
+  border-color: var(--color-bronce);
+}
+
+/* ---------- Lista / grilla de libros ---------- */
+.book-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.lista-vacia {
+  background: var(--color-surface);
+  border: 1px dashed var(--color-borde);
+  border-radius: var(--radio);
+  padding: 32px;
+  text-align: center;
+  color: var(--color-ink-suave);
+}
+
+/* ---------- Ficha de libro (signature element) ---------- */
+.book-card {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--sombra);
+  transition: transform 0.15s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-2px);
+}
+
+.book-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.book-card__catalogo {
+  font-family: var(--fuente-mono);
+  font-size: 12px;
+  color: var(--color-ink-suave);
+}
+
+/* El "sello de tinta": referencia al sello de devolución de las
+   bibliotecas tradicionales, ligeramente rotado, como única pieza
+   decorativa fuerte de la interfaz. */
+.stamp {
+  font-family: var(--fuente-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  padding: 3px 8px;
+  transform: rotate(-4deg);
+  transition: transform 0.2s ease;
+}
+
+.book-card:hover .stamp {
+  transform: rotate(-4deg) scale(1.05);
+}
+
+.stamp--disponible {
+  color: var(--color-sello-disponible);
+}
+
+.stamp--prestado {
+  color: var(--color-sello-prestado);
+}
+
+.book-card__titulo {
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.book-card__autor {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-ink-suave);
+  font-style: italic;
+}
+
+.book-card__detalles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 4px 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed var(--color-borde);
+}
+
+.book-card__detalles dt {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--color-ink-suave);
+}
+
+.book-card__detalles dd {
+  margin: 0;
+  font-size: 13px;
+}
+
+.book-card__isbn {
+  grid-column: span 3;
+}
+
+.book-card__isbn dd {
+  font-family: var(--fuente-mono);
+  font-size: 11px;
+}
+
+.book-card__acciones {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-borde);
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-ink-suave);
+}
+
+.footer__nota {
+  margin-top: 4px;
+}
