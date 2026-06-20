@@ -1,0 +1,92 @@
+/* Sistema de diseño — MisLibros
+   Concepto: ficha de catálogo de biblioteca. Fondo papel envejecido,
+   verde bosque como color de marca, acento bronce, y un "sello de tinta"
+   (verde/burdeo) como elemento distintivo para el estado de cada libro. */
+
+:root {
+  --color-bg: #e9e1cd;
+  --color-surface: #fbf8f1;
+  --color-ink: #2b2620;
+  --color-ink-suave: #5b5345;
+  --color-borde: #d8cdae;
+
+  --color-bosque: #2f4538;
+  --color-bosque-oscuro: #1f2e26;
+  --color-bronce: #a9762f;
+  --color-bronce-suave: #c79a5b;
+
+  --color-sello-disponible: #2f6b4f;
+  --color-sello-prestado: #8c2f39;
+  --color-peligro: #8c2f39;
+
+  --fuente-display: "Lora", "Georgia", serif;
+  --fuente-texto: "Inter", system-ui, sans-serif;
+  --fuente-mono: "Space Mono", ui-monospace, monospace;
+
+  --radio: 10px;
+  --sombra: 0 6px 18px rgba(43, 38, 32, 0.12);
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-bg);
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(43, 38, 32, 0.06) 1px,
+    transparent 0
+  );
+  background-size: 22px 22px;
+  color: var(--color-ink);
+  font-family: var(--fuente-texto);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-display);
+  color: var(--color-bosque-oscuro);
+  margin: 0;
+}
+
+button {
+  font-family: var(--fuente-texto);
+  cursor: pointer;
+}
+
+input {
+  font-family: var(--fuente-texto);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-bronce);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
