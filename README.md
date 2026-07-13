@@ -120,3 +120,29 @@ La Evaluación 4 completa la aplicación con: CRUD completo (incluyendo edición
 npm install
 npm run dev
 ```
+
+## Notas para entrega y verificación
+
+- Archivo con enlace al repositorio: `github-link.txt` (contiene el enlace público del repositorio remoto).
+- He agregado un workflow de CI en `.github/workflows/ci.yml` que ejecuta `npm ci` y `npm run build` en cada push/PR a `main`. Después de subir tus cambios a GitHub el flujo verificará que el proyecto compile en el entorno de Actions.
+
+## Qué hago tú en tu máquina (pasos finales)
+
+1. Instala Node.js LTS desde https://nodejs.org/ y reinicia la terminal o VS Code.
+2. Desde la carpeta del proyecto ejecuta:
+
+```bash
+npm install
+npm run dev
+```
+
+3. Verifica funcionamiento en `http://localhost:5173`.
+4. Sube los cambios a GitHub y el CI confirmará el build:
+
+```bash
+git add .
+git commit -m "prep: add CI workflow and docs"
+git push origin main
+```
+
+Si quieres, empujo los commits por ti; necesitarás autorizar el push con tus credenciales de GitHub (o configurar un token). El CI que añadí te dará evidencia de compilación aunque tu máquina no tenga Node.
