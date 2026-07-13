@@ -9,27 +9,45 @@ const FORM_VACIO = {
 };
 
 /**
- * BookForm
- * Mantiene su propio estado de formulario con useState (Hook de React).
- * Al enviar, valida campos obligatorios y delega la creación del libro
- * al componente padre mediante la función recibida por props (onAgregarLibro).
+ * BookForm — Evaluación 4
+ * Formulario controlado con validaciones completas por campo.
+ * Muestra un error específico bajo cada input inválido en lugar
+ * de un mensaje genérico al final del formulario.
  */
 function BookForm({ onAgregarLibro }) {
   const [form, setForm] = useState(FORM_VACIO);
-  const [error, setError] = useState("");
+  const [errores, setErrores] = useState({});
 
-  function manejarCambio(evento) {
-    const { name, value } = evento.target;
-    setForm((formAnterior) => ({ ...formAnterior, [name]: value }));
+  function manejarCambio(e) {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+    setErrores((prev) => ({ ...prev, [name]: "" }));
   }
 
-  function manejarEnvio(evento) {
-    evento.preventDefault();
-
-    if (!form.titulo.trim() || !form.autor.trim()) {
-      setError("Título y autor son obligatorios.");
-      return;
+  function validar() {
+    const nuevosErrores = {};
+    if (!form.titulo.trim()) {
+      nuevosErrores.titulo = "El título es obligatorio.";
     }
+    if (!form.autor.trim()) {
+      nuevosErrores.autor = "El autor es obligatorio.";
+    }
+    if (form.anio) {
+      const anioNum = Number(form.anio);
+      if (isNaN(anioNum) || anioNum < 1000 || anioNum > new Date().getFullYear()) {
+        nuevosErrores.anio = `Año inválido (1000–${new Date().getFullYear()}).`;
+      }
+    }
+    if (form.isbn && !/^[\d\-X]{10,17}$/.test(form.isbn.replace(/\s/g, ""))) {
+      nuevosErrores.isbn = "ISBN inválido (10 o 13 dígitos).";
+    }
+    setErrores(nuevosErrores);
+    return Object.keys(nuevosErrores).length === 0;
+  }
+
+  function manejarEnvio(e) {
+    e.preventDefault();
+    if (!validar()) return;
 
     onAgregarLibro({
       titulo: form.titulo.trim(),
@@ -41,11 +59,11 @@ function BookForm({ onAgregarLibro }) {
     });
 
     setForm(FORM_VACIO);
-    setError("");
+    setErrores({});
   }
 
   return (
-    <form className="book-form" onSubmit={manejarEnvio}>
+    <form className="book-form" onSubmit={manejarEnvio} noValidate>
       <h2 className="book-form__titulo">Agregar libro al catálogo</h2>
 
       <div className="book-form__grid">
@@ -57,7 +75,9 @@ function BookForm({ onAgregarLibro }) {
             type="text"
             value={form.titulo}
             onChange={manejarCambio}
+            className={errores.titulo ? "campo__input--error" : ""}
           />
+          {errores.titulo && <span className="campo__error">{errores.titulo}</span>}
         </div>
 
         <div className="campo">
@@ -68,7 +88,9 @@ function BookForm({ onAgregarLibro }) {
             type="text"
             value={form.autor}
             onChange={manejarCambio}
+            className={errores.autor ? "campo__input--error" : ""}
           />
+          {errores.autor && <span className="campo__error">{errores.autor}</span>}
         </div>
 
         <div className="campo">
@@ -79,7 +101,9 @@ function BookForm({ onAgregarLibro }) {
             type="number"
             value={form.anio}
             onChange={manejarCambio}
+            className={errores.anio ? "campo__input--error" : ""}
           />
+          {errores.anio && <span className="campo__error">{errores.anio}</span>}
         </div>
 
         <div className="campo">
@@ -101,12 +125,12 @@ function BookForm({ onAgregarLibro }) {
             type="text"
             value={form.isbn}
             onChange={manejarCambio}
+            className={errores.isbn ? "campo__input--error" : ""}
             placeholder="Opcional, para futura API"
           />
+          {errores.isbn && <span className="campo__error">{errores.isbn}</span>}
         </div>
       </div>
-
-      {error && <p className="book-form__error">{error}</p>}
 
       <button type="submit" className="btn btn--primario">
         Agregar al catálogo
