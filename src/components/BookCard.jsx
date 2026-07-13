@@ -1,10 +1,9 @@
 /**
  * BookCard
- * Recibe un libro y dos funciones por props (comunicación hijo -> padre).
- * No mantiene estado propio: toda la lógica de cambio vive en App.jsx,
- * este componente solo dispara los eventos.
+ * Recibe un libro y funciones por props (comunicación hijo → padre).
+ * Ahora incluye botón de editar (onEditar) para la Evaluación 4.
  */
-function BookCard({ libro, onToggleDisponible, onEliminar }) {
+function BookCard({ libro, onToggleDisponible, onEliminar, onEditar }) {
   const numeroCatalogo = String(libro.id).padStart(3, "0");
 
   return (
@@ -45,6 +44,13 @@ function BookCard({ libro, onToggleDisponible, onEliminar }) {
           onClick={() => onToggleDisponible(libro.id)}
         >
           {libro.disponible ? "Marcar como prestado" : "Marcar como devuelto"}
+        </button>
+        <button
+          type="button"
+          className="btn btn--editar"
+          onClick={() => onEditar(libro)}
+        >
+          Editar
         </button>
         <button
           type="button"
